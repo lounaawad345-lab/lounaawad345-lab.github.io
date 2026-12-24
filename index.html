@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Louna Awad</title>
+<meta name="claude:search" content="Personal link page for Louna Awad, a junior Flutter developer based in Damascus. It has a button that opens the CV as a PDF to read or save, a link to the GitHub profile with her Flutter projects, and a phone number to copy. Short, single-screen portfolio card in soft pink, also called a link-in-bio or CV page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: one left-aligned column, name on top, two stacked link rows, generous space around. */
+  :root {
+    --bg: #fbf1f4;
+    --surface: #ffffff;
+    --fg: #2a1820;
+    --muted: #7a5c69;
+    --line: #efd9e1;
+    --accent: #b84a73;
+    --accent-fg: #ffffff;
+    --accent-soft: #fbe3ec;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1d1218;
+      --surface: #2a1b23;
+      --fg: #f6e9ee;
+      --muted: #c3a4b2;
+      --line: #432b37;
+      --accent: #f08fb0;
+      --accent-fg: #2a0f1a;
+      --accent-soft: #4a2636;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1d1218;
+    --surface: #2a1b23;
+    --fg: #f6e9ee;
+    --muted: #c3a4b2;
+    --line: #432b37;
+    --accent: #f08fb0;
+    --accent-fg: #2a0f1a;
+    --accent-soft: #4a2636;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-block: 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    min-height: 100vh;
+  }
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  header { display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sub { color: var(--muted); margin: 0; max-width: 40ch; }
+
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg);
+    text-decoration: none;
+    min-width: 0;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .link:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .link.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .primary .icon { background: rgba(255, 255, 255, 0.18); color: var(--accent-fg); }
+  .icon svg { width: 22px; height: 22px; }
+  .text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .label { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+  .detail { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .primary .detail { color: var(--accent-fg); opacity: 0.8; }
+  .arrow { flex: none; width: 20px; height: 20px; opacity: 0.7; }
+
+  .static:hover { transform: none; border-color: var(--line); }
+  .phone { user-select: all; font-variant-numeric: tabular-nums; }
+  .copy {
+    flex: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link { transition: none; }
+    .link:hover { transform: none; }
+  }
+</style><style>body{margin:0}</style></head><body>
+
+<main>
+  <header>
+    <span class="eyebrow">Junior Flutter developer</span>
+    <h1>Louna Awad</h1>
+    <p class="sub">Mobile apps with Flutter and Dart. REST APIs, Cubit and MVVM. Based in Damascus.</p>
+  </header>
+
+  <nav class="links" aria-label="Links">
+    <a class="link primary" href="Louna-Awad-CV.pdf" download target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      <span class="text">
+        <span class="label">Download CV</span>
+        <span class="detail">PDF, 192 KB</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
+
+    <a class="link" href="https://github.com/lounaawad345-lab" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </span>
+      <span class="text">
+        <span class="label">GitHub</span>
+        <span class="detail">github.com/lounaawad345-lab</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
+    <div class="link static">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      </span>
+      <span class="text">
+        <span class="label">Phone</span>
+        <span class="detail phone" id="phone">+963 952 302 554</span>
+      </span>
+      <button class="copy" id="copy" type="button">Copy</button>
+    </div>
+  </nav>
+
+  <footer>HomeKey, Quran App and Ofoq are on GitHub.</footer>
+</main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy');
+    var num = document.getElementById('phone');
+    btn.addEventListener('click', function () {
+      var text = '+963952302554';
+      function done() {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+      }
+      function fallback() {
+        var r = document.createRange();
+        r.selectNodeContents(num);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        btn.textContent = 'Selected';
+      }
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) {
+        fallback();
+      }
+    });
+  })();
+</script>
+</body></html>
